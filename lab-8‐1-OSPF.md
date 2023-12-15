@@ -1,0 +1,4 @@
+First for this lab I set up the correct IPs to the correct interfaces and made sure to the make router to router connections on the /30 subnet that only has two hosts, one for each router. 
+On the commandline of each router, I ran "router ospf 1" (1 for instance number)
+Then to have each router advertise directly connected networks on the current area (0 in this case) you can run " network [network address] [wildcard mask] area [area number] for example I ran "network 10.5.40.0 0.0.0.255 area 0 and "network 10.5.1.32 0.0.0.3 area 0' on my west router to advertise the west subnet (10.5.40.0) and the router to router subnet (10.5.1.32). NOTE: you must advertise ALL directly connected networks on a router for OSPF to work.
+After repeating this on each router OSPF should be set up and working
